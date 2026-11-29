@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolNest - Find the Right Tool</title>
+<meta name="description" content="Discover useful online tools for productivity, design, writing and more.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#eef2ff}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252c40}
+.logo{font-size:25px;font-weight:800;color:#7c9cff}
+.logo span{color:white}
+header a{color:#b7c2df;text-decoration:none}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:42px;margin:0 0 14px}
+.hero h1 span{color:#7c9cff}
+.hero p{color:#aab4d0;max-width:600px;margin:0 auto 25px;line-height:1.6}
+.search{max-width:600px;margin:auto}
+.search input{width:100%;padding:16px;border-radius:12px;border:1px solid #39435d;background:#151d33;color:white;font-size:16px;outline:none}
+.search input:focus{border-color:#7c9cff}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:25px 15px}
+.filters button{border:1px solid #34405b;background:#151d33;color:#dce5ff;padding:10px 15px;border-radius:25px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#7c9cff;color:#081020;border-color:#7c9cff}
+main{max-width:1100px;margin:auto;padding:10px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:#151d33;border:1px solid #27324a;border-radius:16px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#7c9cff}
+.card .icon{font-size:30px}
+.card h3{margin:13px 0 8px}
+.card p{color:#aab4d0;font-size:14px;line-height:1.6;min-height:65px}
+.tag{display:inline-block;font-size:12px;color:#a9bbff;background:#243150;padding:5px 9px;border-radius:15px}
+.card a{display:inline-block;margin-top:14px;background:#7c9cff;color:#081020;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold}
+.empty{text-align:center;padding:40px;color:#aab4d0;display:none}
+footer{text-align:center;padding:25px;border-top:1px solid #252c40;color:#8995b2;font-size:13px}
+@media(max-width:500px){
+.hero h1{font-size:32px}
+header{padding:18px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tool<span>Nest</span></div>
+  <a href="#tools">Explore Tools</a>
+</header>
+
+<section class="hero">
+  <h1>Find the <span>Right Tool.</span></h1>
+  <p>Discover useful online tools to work smarter, create faster and get more done.</p>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search tools, tasks or categories..." aria-label="Search tools">
+  </div>
+</section>
+
+<div class="filters" id="filters">
+  <button class="active" data-cat="All">All Tools</button>
+  <button data-cat="AI">AI</button>
+  <button data-cat="Design">Design</button>
+  <button data-cat="Writing">Writing</button>
+  <button data-cat="Productivity">Productivity</button>
+  <button data-cat="Developer">Developer</button>
+</div>
+
+<main id="tools">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No tools found. Try another search.</div>
+</main>
+
+<footer>© 2026 ToolNest · Find the right tool. Faster.</footer>
+
+<script>
+const tools=[
+{name:"ChatGPT",cat:"AI",icon:"🤖",desc:"AI assistant for writing, ideas, learning and everyday tasks.",url:"https://chatgpt.com"},
+{name:"Claude",cat:"AI",icon:"🧠",desc:"AI assistant for writing, research and problem solving.",url:"https://claude.ai"},
+{name:"Google Gemini",cat:"AI",icon:"✨",desc:"AI assistant for ideas, questions and creative work.",url:"https://gemini.google.com"},
+{name:"Canva",cat:"Design",icon:"🎨",desc:"Create graphics, presentations and social media designs.",url:"https://www.canva.com"},
+{name:"Photopea",cat:"Design",icon:"🖼️",desc:"Browser-based image editing and design tool.",url:"https://www.photopea.com"},
+{name:"Remove.bg",cat:"Design",icon:"✂️",desc:"Remove backgrounds from images with ease.",url:"https://www.remove.bg"},
+{name:"Grammarly",cat:"Writing",icon:"✍️",desc:"Check grammar and improve your written communication.",url:"https://www.grammarly.com"},
+{name:"LanguageTool",cat:"Writing",icon:"📝",desc:"Check spelling, grammar and writing style.",url:"https://languagetool.org"},
+{name:"Notion",cat:"Productivity",icon:"📒",desc:"Organize notes, projects and tasks in one workspace.",url:"https://www.notion.so"},
+{name:"Trello",cat:"Productivity",icon:"📋",desc:"Organize tasks and projects using boards.",url:"https://trello.com"},
+{name:"Google Docs",cat:"Productivity",icon:"📄",desc:"Create, edit and collaborate on documents online.",url:"https://docs.google.com"},
+{name:"CodePen",cat:"Developer",icon:"💻",desc:"Experiment with HTML, CSS and JavaScript online.",url:"https://codepen.io"}
+];
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+let category="All";
+
+function render(){
+ const q=search.value.toLowerCase().trim();
+ const list=tools.filter(t=>
+  (category==="All"||t.cat===category)&&
+  (t.name.toLowerCase().includes(q)||
+   t.desc.toLowerCase().includes(q)||
+   t.cat.toLowerCase().includes(q))
+ );
+ grid.innerHTML=list.map(t=>`
+  <article class="card">
+   <div class="icon">${t.icon}</div>
+   <h3>${t.name}</h3>
+   <span class="tag">${t.cat}</span>
+   <p>${t.desc}</p>
+   <a href="${t.url}" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+  </article>
+ `).join("");
+ empty.style.display=list.length?"none":"block";
+}
+
+document.querySelectorAll(".filters button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  category=btn.dataset.cat;
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
