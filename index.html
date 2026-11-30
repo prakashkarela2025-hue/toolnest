@@ -117,7 +117,7 @@ tools = data || [];
 createFilters();
 render();
 }catch(error){
-status.textContent = "Could not load tools. Please try again later.";
+status.textContent = "Error: " + error.message;
 console.error(error);
 }
 }
